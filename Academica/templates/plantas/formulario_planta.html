@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Registrar Planta{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h1>Registrar Planta</h1>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {{ formulario.as_p }}
+
+        <button type="submit" class="btn btn-primary">
+            Guardar
+        </button>
+
+        <a href="{% url 'listado_plantas' %}" class="btn btn-secondary">
+            Cancelar
+        </a>
+
+    </form>
+
+</div>
+{% endblock %}

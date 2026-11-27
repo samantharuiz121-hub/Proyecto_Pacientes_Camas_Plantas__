@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js"></script>
+    <title>{% block title %}Gestión Hospitalaria Pascual Bravo{% endblock %}</title>
+    <style>
+        .barra-hospital { background-color: #123f78; min-height: 82px; }
+        .marca-hospital { display: flex; align-items: center; color: white; text-decoration: none; }
+        .marca-hospital svg { width: 54px; height: 54px; flex-shrink: 0; }
+        .barra-hospital .nav-link { color: #ffffff !important; font-size: 17px; padding-left: 14px !important; padding-right: 14px !important; }
+        .barra-hospital .nav-link:hover { color: #d9eaff !important; }
+        @media (max-width: 575px) {
+            .marca-hospital svg { width: 42px; height: 42px; }
+            .barra-hospital .navbar-nav { flex-direction: row; flex-wrap: wrap; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container mt-4">
+
+        <nav class="navbar navbar-expand barra-hospital" data-bs-theme="dark">
+            <div class="container-fluid">
+                <a class="navbar-brand marca-hospital" href="{% url 'listado_pacientes' %}">
+                    <svg viewBox="0 0 64 64" role="img" aria-label="Logo de hospital" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M8 57V20h48v37M18 20V11h28v9" fill="none" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+                        <path d="M27 57V43a5 5 0 0 1 10 0v14" fill="#ffffff"/>
+                        <path d="M16 29h7m-7 9h7m18-9h7m-7 9h7M29 29h6m-6 7h6" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M32 1v14M25 8h14" stroke="#ef4444" stroke-width="5" stroke-linecap="round"/>
+                    </svg>
+                </a>
+                <ul class="navbar-nav me-auto flex-row">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'listado_plantas' %}">Plantas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="{% url 'listado_pacientes' %}">Pacientes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'listado_camas' %}">Camas</a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+        <br>
+
+        {% block content %}
+        {% endblock %}
+
+    </div>
+</body>
+</html>

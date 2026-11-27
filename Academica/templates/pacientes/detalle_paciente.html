@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Detalle del Paciente
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h1 class="mb-4">Detalle del Paciente</h1>
+
+    <div class="card">
+        <div class="card-body">
+
+            <h5 class="card-title">
+                {{ paciente.nombre_pac }} {{ paciente.apellidos_pac }}
+            </h5>
+
+            <p>
+                <strong>Cédula:</strong>
+                {{ paciente.cedula_pac }}
+            </p>
+
+            <p>
+                <strong>Nombre:</strong>
+                {{ paciente.nombre_pac }}
+            </p>
+
+            <p>
+                <strong>Apellidos:</strong>
+                {{ paciente.apellidos_pac }}
+            </p>
+
+            <p>
+                <strong>Fecha de nacimiento:</strong>
+                {{ paciente.fecha_nac_pac }}
+            </p>
+
+            <p>
+                <strong>Foto:</strong>
+                {% if paciente.foto_pac %}
+                    <img src="{{ paciente.foto_pac.url }}" width="150" class="img-thumbnail">
+                {% else %}
+                    Sin imagen
+                {% endif %}
+            </p>
+
+            <a href="{% url 'listado_pacientes' %}" class="theme-primary btn-solid btn-styled">
+                Volver al listado
+            </a>
+
+
+        </div>
+    </div>
+
+
+</div>
+
+{% endblock %}

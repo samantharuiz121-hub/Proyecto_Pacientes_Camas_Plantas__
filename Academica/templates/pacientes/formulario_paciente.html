@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Registrar Paciente{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h1>Registrar Paciente</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        {{ formulario.as_p }}
+
+        <button type="submit" class="btn btn-primary">
+            Guardar
+        </button>
+
+        <a href="{% url 'listado_pacientes' %}" class="btn btn-secondary">
+            Cancelar
+        </a>
+
+    </form>
+
+</div>
+{% endblock %}

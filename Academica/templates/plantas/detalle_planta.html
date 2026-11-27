@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Detalle de la Planta
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h1 class="mb-4">Detalle de la Planta</h1>
+
+    <div class="card">
+        <div class="card-body">
+
+            <h5 class="card-title">
+                {{ planta.nombre_pln }}
+            </h5>
+
+            <p>
+                <strong>Número:</strong>
+                {{ planta.numero_pln }}
+            </p>
+
+            <p>
+                <strong>Nombre:</strong>
+                {{ planta.nombre_pln }}
+            </p>
+
+            <a href="{% url 'listado_plantas' %}" class="theme-primary btn-solid btn-styled">
+                Volver al listado
+            </a>
+
+
+        </div>
+    </div>
+
+
+</div>
+
+{% endblock %}
